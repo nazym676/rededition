@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Edition</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Helvetica", sans-serif;
+        }
+        
+        body {
+            background: #fff;
+            color: #222;
+        }
+        
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 70px;
+            background: #000;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+        }
+        
+        .nav {
+            display: flex;
+            margin-right: 120px;
+        }
+        
+        .nav a {
+            color: white;
+            margin-left: 22px;
+            text-decoration: none;
+            opacity: 0.85;
+        }
+        
+        .nav a:hover {
+            opacity: 1;
+        }
+        
+        .burger {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        
+        .hero {
+            position: relative;
+            margin-top: 70px;
+        }
+        
+        .hero img {
+            width: 100%;
+        }
+        
+        .hero-text {
+            position: absolute;
+            top: 35%;
+            left: 8%;
+            color: white;
+        }
+        
+        .block-text {
+            position: absolute;
+            top: 40%;
+            left: 35%;
+            color: white;
+        }
+        
+        .hero-text h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            background: #000;
+            color: white;
+            display: inline-block;
+            border-radius: 3px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        
+        .btn.white {
+            background-color: currentColor;
+        }
+        
+        .two-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 60px 0;
+        }
+        
+        .block {
+            position: relative;
+            width: 40%;
+        }
+        
+        .block img {
+            width: 100%;
+            height: 300px;
+            border-radius: 6px;
+        }
+        
+        .overlay {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 4px;
+        }
+        
+        .banner {
+            background: #d4851c;
+            padding: 120px 20px;
+            text-align: center;
+            color: white;
+        }
+        
+        .banner h2 {
+            font-size: 36px;
+            line-height: 1.4;
+            margin-bottom: 30px;
+        }
+        
+        .featured {
+            text-align: center;
+            padding: 80px 20px;
+        }
+        
+        .featured img {
+            width: 40%;
+        }
+        
+        .featured h3 {
+            margin-top: 20px;
+            font-size: 24px;
+        }
+        
+        .grid {
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .grid-items {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .grid-items img {
+            width: 100%;
+            border-radius: 8px;
+        }
+        
+        .appartement {
+            text-align: center;
+            padding: 60px 0;
+        }
+        
+        .appartement img {
+            width: 80%;
+            border-radius: 8px;
+        }
+        
+        .appartement h2 {
+            margin-top: 20px;
+        }
+        /* JOURNAL */
+        
+        .journal {
+            background: #08251d;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .journal-images {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .journal-images img {
+            width: 30%;
+            border-radius: 8px;
+        }
+        
+        .footer {
+            background: black;
+            color: white;
+            padding: 60px 30px;
+        }
+        
+        .footer-columns {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .footer .column a {
+            display: block;
+            margin-top: 8px;
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+        }
+        
+        .footer .column a:hover {
+            opacity: 1;
+        }
+        /* ADAPTIVE */
+        
+        @media (max-width: 900px) {
+            .nav {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #000;
+                padding: 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            .burger {
+                display: block;
+            }
+            .two-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            .block {
+                width: 80%;
+            }
+            .grid-items {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .journal-images {
+                flex-direction: column;
+            }
+            .journal-images img {
+                width: 80%;
+            }
+            .footer-columns {
+                flex-direction: column;
+                gap: 40px;
+            }
+        }
+        /* REVEAL ANIMATION */
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 0.9s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">red</div>
+
+        <nav class="nav" id="nav">
+            <a href="#">Collections</a>
+            <a href="#">Showroom</a>
+            <a href="#">Pièces</a>
+            <a href="#">Journal</a>
+            <a href="#">À propos</a>
+            <a href="#">Compte</a>
+        </nav>
+        <a href="#" class="cart">🛒</a>
+
+
+        <div class="burger" id="burger">☰</div>
+    </header>
+
+
+    <section class="hero reveal">
+        <img src="https://bigfoto.name/uploads/posts/2022-02/1645177955_5-bigfoto-name-p-vishnevii-divan-v-interere-gostinoi-8.jpg" alt="">
+        <div class="hero-text">
+            <h1>Canapé Stanley</h1>
+            <a style="font-size: 25px;">Découvrir</a>
+        </div>
+    </section>
+
+    <section class="two-links reveal">
+        <div class="block">
+            <img src="https://www.dogtas.kz/images/thumbs/0010115_brita_640.jpeg">
+            <div class="block-text">
+                <h1>Découvrir</h1>
+                <a>Collections</a>
+            </div>
+        </div>
+
+        <div class="block">
+            <img src="https://vproekte.com/wp-content/uploads/2020/12/LR_8-Copy-1024x768.jpg">
+            <div class="block-text">
+                <h1>Découvrir</h1>
+                <a>Showroom</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="banner reveal">
+        <h2>
+            Red Edition propose<br> des meubles élégants,<br> aux couleurs profondes<br> et au classique assumé
+        </h2>
+        <a href="#" style="color: #fff;">Découvrir notre sélection</a>
+    </section>
+
+    <section class="featured reveal">
+        <img src="https://img.freepik.com/free-photo/closeup-white-coffee-cup-wooden-table_53876-31719.jpg?semt=ais_se_enriched&w=740&q=80">
+        <h3>Console Murale Judd</h3>
+    </section>
+
+    <section class="grid reveal">
+        <h3>Nos pièces incontournables</h3>
+
+        <div class="grid-items">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0T1VA7h89crVhWeMRAaUwMLDiBEkNwCy-iw&s">
+            <img src="https://zeta.kz/upload/iblock/ba4/3416hg7ijtla5qvmxz1z1a8cglh95012.jpg">
+            <img src="https://mebelplus.kz/image/cache/catalog/stoly/modernwhite-700x700.jpeg">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQg7GgBpah-UlfhE2ZnfR0ZFmA1OHUB30FTfQ&s">
+            <img src="https://promet-safe.kz/upload/iblock/e6b/9yd09den0xxruiq4s3f38bym7ol7nkne/additional_photo-1.jpg">
+            <img src="https://img.edilportale.com/product-thumbs/h_RED-EDITION_ADOR_qdd9a7h8oT.jpeg">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzEDpHg72AtuoIZMZrahbDcPGowirbybuvNg&s">
+            <img src="https://wmart.kz/upload/iblock/08a/08a7bc267be7c793728984a9e9f485b4.jpg">
+        </div>
+    </section>
+
+    <section class="appartement reveal">
+        <img src="https://www.pufikhomes.com/wp-content/uploads/2025/05/sero-bezhevyi-interier-s-knigami-v-geteborge-pufikhomes-3.jpg">
+        <h2>L’Appartement Red</h2>
+    </section>
+
+    <section class="journal reveal">
+        <h2>Journal</h2>
+        <p>
+            Le design est une aventure singulière<br> que nous avons la chance de vivre quotidiennement.
+        </p>
+        <a class="btn">Découvrir</a>
+
+        <div class="journal-images">
+            <img src="https://img.freepik.com/premium-photo/living-room-interior-design-aesthetic-home-apartment-concept-mid-century-style-chair-pampas-grass-clay-pot-near-window-with-curtains_408798-9090.jpg">
+            <img src="https://salon.ru/storage/thumbs/gallery/712/711742/480_3500_s308.jpg">
+        </div>
+    </section>
+
+    <footer class="footer">
+
+        <div class="footer-columns">
+
+            <div class="column">
+                <h4>Aide</h4>
+                <a href="#">FAQ</a>
+                <a href="#">CGV</a>
+                <a href="#">CGU</a>
+            </div>
+
+            <div class="column">
+                <h4>À propos</h4>
+                <a href="#">L’atelier</a>
+                <a href="#">L’équipe</a>
+                <a href="#">Histoire et Inspiration</a>
+            </div>
+
+            <div class="column">
+                <h4>Nos adresses</h4>
+                <p>Visitez l’Appartement Red, sur rendez-vous à Paris.</p>
+            </div>
+
+            <div class="column">
+                <h4>Suivez-nous</h4>
+                <a href="#">Instagram</a>
+                <a href="#">Pinterest</a>
+                <a href="#">Newsletter</a>
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script>
+        const burger = document.getElementById("burger");
+        const nav = document.getElementById("nav");
+
+        burger.onclick = () => {
+            nav.style.display = nav.style.display === "flex" ? "none" : "flex";
+        };
+
+        const reveals = document.querySelectorAll('.reveal');
+
+        function revealOnScroll() {
+            for (let el of reveals) {
+                const rect = el.getBoundingClientRect();
+                const windowHeight = window.innerHeight;
+
+                if (rect.top < windowHeight - 100) {
+                    el.classList.add('active');
+                }
+            }
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+    </script>
+</body>
+
+</html>
